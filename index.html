@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background: transparent;
+            font-family: Arial, sans-serif;
+        }
+        .box {
+            background: rgba(20, 20, 20, 0.92);
+            border-radius: 12px;
+            padding: 30px 40px;
+            text-align: center;
+            color: #fff;
+            min-width: 280px;
+        }
+        .box h2 {
+            margin: 0 0 20px 0;
+            font-size: 18px;
+        }
+        .btn {
+            border: none;
+            border-radius: 8px;
+            padding: 10px 30px;
+            font-size: 14px;
+            cursor: pointer;
+            margin: 0 8px;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+        .btn:hover { opacity: 0.8; }
+        .btn-yes { background: #27ae60; color: #fff; }
+        .btn-no  { background: #c0392b; color: #fff; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Проверка CEF</h2>
+        <button class="btn btn-yes" onclick="onYes()">Да</button>
+        <button class="btn btn-no"  onclick="onNo()">Нет</button>
+    </div>
+    <script>
+        function onYes() {
+            cef.emit('testcef:response', 1);
+        }
+        function onNo() {
+            cef.emit('testcef:response', 0);
+        }
+    </script>
+</body>
+</html>
